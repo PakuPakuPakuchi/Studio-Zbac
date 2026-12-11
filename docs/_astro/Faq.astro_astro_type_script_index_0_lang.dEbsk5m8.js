@@ -1,0 +1,1 @@
+var e=document.querySelector(`#faq-character`),t=Array.from(document.querySelectorAll(`.faq-list details`));t.forEach(n=>n.addEventListener(`toggle`,()=>{let n=t.find(e=>e.open)?.dataset.expression;e&&(e.src=n??e.dataset.defaultImage??e.src)}));

@@ -1,0 +1,68 @@
+---
+const asset = import.meta.env.BASE_URL;
+const questions = [
+  ['Studio Zbacとは？', 'What is Studio Zbac?', '広島を拠点に、自主映画や映像を制作している団体です。', 'We are an independent filmmaking collective based in Hiroshima, Japan.', '010'],
+  ['Studio Zbacはどう読みますか？', 'How do you pronounce Studio Zbac?', '「スタジオ・ズバック」と読みます。', 'In Japanese, it is pronounced “Studio Zubakku.”', '005'],
+  ['『記憶商店』はどこで見られますか？', 'Where can I watch 記憶商店?', '約41分の本編をYouTubeでご覧いただけます。', 'The full film runs approximately 41 minutes and is available on YouTube.', '013', 'https://youtu.be/17zDhVk8LEk'],
+  ['どんな制作をしていますか？', 'What kind of work do you do?', '自主映画を中心に、企画・脚本から撮影、編集、音楽制作まで手がけています。', 'We work across development, screenwriting, cinematography, editing and music for independent films.', '011'],
+  ['取材や共同制作について相談できますか？', 'How can I enquire about press or collaborations?', '企画やご相談の概要をメールでお送りください。', 'Email us with a brief description of your enquiry or project.', '014', 'mailto:studiozbac@gmail.com']
+];
+---
+<section class="section light faq-page" id="faq" aria-labelledby="faq-title">
+  <div class="section-top"><h1 id="faq-title">FAQ</h1><span><span data-ja>よくある質問</span><span data-en hidden>Frequently asked questions</span></span></div>
+  <div class="faq-grid">
+    <figure class="faq-guide">
+      <img id="faq-character" src={asset + "character-014.webp"} data-default-image={asset + "character-014.webp"} alt="Studio Zbacのキャラクター" width="420" height="500" />
+    </figure>
+    <div class="faq-list">
+      {questions.map(([ja, en, answerJa, answerEn, expression, link]) => (
+        <details name="studio-faq" data-expression={`${asset}character-${expression}.webp`}>
+          <summary><span class="question-label" aria-hidden="true">Q.</span><span><span data-ja>{ja}</span><span data-en hidden>{en}</span></span></summary>
+          <div class="answer">
+            <span class="answer-label" aria-hidden="true">A.</span>
+            <div>
+              <p data-ja>{answerJa}</p><p data-en hidden>{answerEn}</p>
+              {link && <a href={link}>{link.startsWith('mailto:') ? 'studiozbac@gmail.com' : 'YouTube'}</a>}
+            </div>
+          </div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+<script>
+  const character = document.querySelector<HTMLImageElement>('#faq-character');
+  const asset = import.meta.env.BASE_URL;
+const questions = Array.from(document.querySelectorAll<HTMLDetailsElement>('.faq-list details'));
+  questions.forEach(question => question.addEventListener('toggle', () => {
+    const expression = questions.find(item => item.open)?.dataset.expression;
+    if (character) character.src = expression ?? character.dataset.defaultImage ?? character.src;
+  }));
+</script>
+<style>
+  .faq-page { min-height: 77vh; }
+  h1 { font-size: clamp(4.3rem, 11vw, 10rem); line-height: .85; letter-spacing: -.08em; }
+  .faq-grid { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.8fr); align-items: start; gap: clamp(1rem, 4vw, 4rem); }
+  .faq-guide { margin: 0; display: grid; place-items: center; position: sticky; top: 7rem; isolation: isolate; }
+  .faq-guide::before { content: "?"; z-index: -1; position: absolute; color: #ddd7eb; font-family: Georgia, serif; font-weight: bold; font-size: clamp(13rem, 32vw, 30rem); line-height: .8; transform: rotate(-11deg) translate(-13%, -8%); }
+  .faq-guide::after { content: ""; z-index: -2; position: absolute; width: 78%; aspect-ratio: 1; border: 1px solid #c7bed8; border-radius: 50%; }
+  .faq-list { position: relative; z-index: 1; }
+  .faq-guide img { width: min(92%, 360px); height: auto; aspect-ratio: 420 / 500; object-fit: contain; transform: translateX(8%); }
+  details { border-bottom: 1px solid #aaa69d; }
+  details:first-child { border-top: 1px solid #aaa69d; }
+  summary { display: grid; grid-template-columns: auto 1fr auto; align-items: baseline; gap: .85rem; list-style: none; padding: 1.25rem .25rem; font-weight: 700; cursor: pointer; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; font-size: 1.3rem; line-height: 1; }
+  details[open] summary::after { content: "−"; }
+  .answer { display: grid; grid-template-columns: auto 1fr; gap: .85rem; padding: 0 .25rem 1.25rem; }
+  .answer-label, .question-label { color: #50436f; font-weight: 800; }
+  .answer a { text-decoration: underline; overflow-wrap: anywhere; }
+  @media (max-width: 650px) {
+    .faq-grid { grid-template-columns: minmax(0,1fr); gap: 0; }
+    .faq-guide { position: relative; top: auto; place-items: end end; padding-right: .75rem; margin-top: -1rem; }
+    .faq-guide img { width: min(45%, 164px); transform: translateY(.65rem); }
+    .faq-guide::before { right: 3rem; font-size: 10rem; transform: rotate(-11deg); }
+    .faq-guide::after { right: 1.25rem; width: min(38%, 142px); }
+    summary { min-height: 48px; }
+  }
+</style>

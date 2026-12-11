@@ -1,0 +1,122 @@
+---
+import Site from "../layouts/Site.astro";
+const asset = import.meta.env.BASE_URL;
+const film = 'https://youtu.be/17zDhVk8LEk';
+const filmEmbed = 'https://www.youtube-nocookie.com/embed/17zDhVk8LEk?autoplay=1';
+const socialLinks = [
+  { title: 'YouTube', handle: '@StudioZbac', url: 'https://www.youtube.com/@StudioZbac' },
+  { title: 'Instagram', handle: '@studiobac', url: 'https://www.instagram.com/studiobac/' }
+];
+const team = ['髙木創宇', '河田弘千', '水上雄太', '鎌田桜輔'];
+---
+<Site>
+<main id="main">
+    <section id="home" class="hero" aria-labelledby="studio-title">
+      <video class="hero-image" id="opening-background" src={asset + "studio-opening.mp4"} poster={asset + "studio-icon.webp"} muted playsinline preload="none" aria-hidden="true"></video>
+      <div class="hero-content">
+        <p class="eyebrow">Independent film production / Hiroshima</p>
+        <h1 id="studio-title">Studio<br />Zbac<span>.</span></h1>
+        <div class="hero-bottom">
+          <p><span data-ja>広島を拠点に、自主映画と映像を制作しています。</span><span data-en hidden>Independent films and moving images from Hiroshima, Japan.</span></p>
+          <div class="hero-actions"><a class="button" href="#works"><span data-ja>作品を見る</span><span data-en hidden>Explore works</span></a>
+          <button class="button opening-button" type="button" id="opening-play"><span data-ja>オープニングを再生</span><span data-en hidden>Play studio opening</span></button></div>
+        </div>
+      </div>
+    </section>
+    <dialog class="hero-dialog" id="opening-dialog" aria-labelledby="opening-play">
+      <form method="dialog"><button class="button opening-button"><span data-ja>閉じる</span><span data-en hidden>Close</span></button></form>
+      <video id="opening-player" src={asset + "studio-opening.mp4"} controls playsinline preload="none"></video>
+    </dialog>
+    <section class="light section" id="works" aria-labelledby="works-title">
+      <div class="section-top" data-reveal><h2 id="works-title">Works</h2><span><span data-ja>作品</span><span data-en hidden>Selected films</span></span></div>
+      <article class="featured" data-reveal>
+        <a class="film-image" id="film-cover" href={film} target="_blank" rel="noopener noreferrer" aria-label="記憶商店 / Watch on YouTube">
+          <img src={asset + "memory-thumbnail.webp"} alt="記憶商店" loading="lazy" />
+          <span class="play" aria-hidden="true">▶</span>
+        </a>
+        <div class="feature-info">
+          <p class="eyebrow">Independent film / 2026</p>
+          <h3 lang="ja">記憶商店</h3>
+          <p data-ja>自主制作映画・約41分<br />監督・脚本　髙木創宇</p>
+          <p data-en hidden>Independent film · Approx. 41 min<br />Written and directed by So Takagi</p>
+          <a class="button dark-button" href={film} target="_blank" rel="noopener noreferrer"><span data-ja>YouTubeで本編を見る</span><span data-en hidden>Watch on YouTube</span></a>
+        </div>
+      </article>
+      <dialog class="hero-dialog film-dialog" id="film-dialog" aria-label="記憶商店">
+        <div class="film-controls">
+          <form method="dialog">
+            <button class="button opening-button"><span data-ja>閉じる</span><span data-en hidden>Close</span></button>
+          </form>
+          <a class="button" href={film} target="_blank" rel="noopener noreferrer"><span data-ja>YouTubeで見る</span><span data-en hidden>Open on YouTube</span></a>
+        </div>
+        <iframe title="記憶商店" data-source={filmEmbed} referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+      </dialog>
+      <article class="archive" data-reveal><h3 lang="ja">何故</h3><p data-ja>過去作品</p><p data-en hidden>Earlier work</p></article>
+    </section>
+    <section class="light section about" id="about" aria-labelledby="about-title">
+      <div class="section-top" data-reveal><h2 id="about-title">About</h2><span><span data-ja>制作団体</span><span data-en hidden>The studio</span></span></div>
+      <div class="about-grid" data-reveal>
+        <img class="studio-mark" src={asset + "studio-icon.webp"} alt="Studio Zbac" loading="lazy" />
+        <div>
+          <p class="lead" data-ja>Studio Zbac（ズバック）は、広島を拠点とする自主映像制作団体です。</p>
+          <p class="lead" data-en hidden>Studio Zbac is an independent filmmaking collective based in Hiroshima, Japan.</p>
+          <p data-ja>自主映画を中心に、企画・脚本から撮影、編集、音楽制作まで手がけています。</p>
+          <p data-en hidden>We make independent films, working across development, screenwriting, cinematography, editing and music.</p>
+          <h3 class="eyebrow members-title"><span data-ja>メンバー</span><span data-en hidden>Members</span></h3>
+          <ul class="members">{team.map(name => <li lang="ja">{name}</li>)}</ul>
+        </div>
+      </div>
+    </section>
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
+      <div class="section-top" data-reveal><h2 id="contact-title">Contact</h2><span><span data-ja>お問い合わせ</span><span data-en hidden>Get in touch</span></span></div>
+      <div data-reveal>
+        <p data-ja>作品・取材・共同制作についてのお問い合わせ</p>
+        <p data-en hidden>For film, press and collaboration enquiries</p>
+        <a class="email" href="mailto:studiozbac@gmail.com">studiozbac@gmail.com</a>
+      </div>
+      <ul class="social-links" aria-label="Studio Zbac">
+        {socialLinks.map(({ title, handle, url }) => (
+          <li><a href={url} target="_blank" rel="noopener noreferrer"><strong>{title}</strong><span>{handle}</span></a></li>
+        ))}
+      </ul>
+    </section>
+  </main>
+</Site>
+<script>
+  const background = document.querySelector<HTMLVideoElement>('#opening-background');
+  const dialog = document.querySelector<HTMLDialogElement>('#opening-dialog');
+  const player = document.querySelector<HTMLVideoElement>('#opening-player');
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    void background?.play().catch(() => {});
+  }
+  document.querySelector('#opening-play')?.addEventListener('click', () => {
+    background?.pause();
+    dialog?.showModal();
+    void player?.play().catch(() => {});
+  });
+  dialog?.addEventListener('close', () => player?.pause());
+
+  const filmCover = document.querySelector<HTMLAnchorElement>('#film-cover');
+  const filmDialog = document.querySelector<HTMLDialogElement>('#film-dialog');
+  const filmFrame = filmDialog?.querySelector('iframe');
+  if (filmDialog && filmFrame && /^https?:$/.test(location.protocol)) {
+    filmCover?.setAttribute('aria-label', '記憶商店 / Play film');
+    filmCover?.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const source = filmFrame.dataset.source;
+      if (!source) return;
+      event.preventDefault();
+      filmDialog.showModal();
+      filmFrame.src = source;
+    });
+    filmDialog.addEventListener('close', () => filmFrame.removeAttribute('src'));
+  }
+</script>
+<style>
+  .film-controls { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .75rem; }
+  .film-dialog iframe { width: 100%; display: block; aspect-ratio: 16 / 9; border: 0; margin-top: .75rem; background: #000; }
+  .social-links { list-style: none; padding: 0; margin: 2.2rem 0 0; display: flex; flex-wrap: wrap; gap: .75rem; }
+  .social-links a { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem .85rem; padding: .8rem 1rem; border: 1px solid #5e5e5e; }
+  .social-links a:hover { border-color: #f8f7f3; }
+  .social-links span { color: #c9c6bd; font-size: .875rem; }
+</style>
