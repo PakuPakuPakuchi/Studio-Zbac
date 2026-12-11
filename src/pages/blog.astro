@@ -35,7 +35,7 @@ const feed = import.meta.env.BASE_URL + 'blog/posts.json';
         return;
       }
       posts.sort((a, b) => String(b.date).localeCompare(String(a.date)));
-      for (const { date, title, body, cover } of posts) {
+      for (const { date, title, body, cover, signature } of posts) {
         const article = document.createElement('article');
         article.lang = 'ja';
         const header = document.createElement('header');
@@ -69,6 +69,16 @@ const feed = import.meta.env.BASE_URL + 'blog/posts.json';
           paragraph.textContent = text;
           content.append(paragraph);
         }
+        if (Array.isArray(signature) && signature.length) {
+          const signoff = document.createElement('p');
+          signoff.className = 'post-signature';
+          for (const line of signature) {
+            const label = document.createElement('strong');
+            label.textContent = line;
+            signoff.append(label);
+          }
+          content.append(signoff);
+        }
         article.append(header, content);
         list.append(article);
       }
@@ -93,6 +103,8 @@ const feed = import.meta.env.BASE_URL + 'blog/posts.json';
   .journal :global(.post-copy) { max-width: 40rem; margin: clamp(2rem, 6vw, 5rem) auto 0; }
   .journal :global(.post-copy p) { white-space: pre-line; overflow-wrap: anywhere; line-height: 2; }
   .journal :global(.post-copy p + p) { margin-top: 1.4em; }
+  .journal :global(.post-copy .post-signature) { margin-top: 2.5rem; }
+  .journal :global(.post-signature strong) { display: block; }
   .journal :global(.post-copy p:first-child) { font-size: clamp(1.08rem, 2vw, 1.3rem); font-weight: 600; line-height: 1.85; }
   @media (max-width: 740px) {
     .journal :global(.post-header.has-cover) { grid-template-columns: minmax(0, 1fr); }
