@@ -40,8 +40,10 @@ const team = [
         <div class="feature-info">
           <p class="eyebrow">Independent film / 2026</p>
           <h3 lang="ja">記憶商店</h3>
-          <p data-ja>自主制作映画・約41分<br />監督・脚本　髙木創宇</p>
-          <p data-en hidden>Independent film · Approx. 41 min<br />Written and directed by So Takagi</p>
+          <p class="film-synopsis" data-ja>親友を亡くした高校生が、つらい記憶を売る物語。</p>
+          <p class="film-synopsis" data-en hidden>After losing his best friend, a high school student sells his painful memories.</p>
+          <p class="film-meta" data-ja>自主制作映画・約41分<br />監督・脚本　髙木創宇</p>
+          <p class="film-meta" data-en hidden>Independent film · Approx. 41 min<br />Written and directed by So Takagi</p>
           <a class="button dark-button" href={film} target="_blank" rel="noopener noreferrer"><span data-ja>YouTubeで本編を見る</span><span data-en hidden>Watch on YouTube</span></a>
         </div>
       </article>
@@ -56,14 +58,16 @@ const team = [
       </dialog>
       <article class="featured earlier-film" data-reveal>
         <a class="film-image" href="https://youtu.be/nBYcPVsTUrs" target="_blank" rel="noopener noreferrer" aria-label="何故 / Watch on YouTube">
-          <img src={asset + "naze-thumbnail.webp"} alt="何故" loading="lazy" />
+          <img src={asset + "naze-thumbnail.webp?v=20261211"} alt="何故" loading="lazy" />
           <span class="play" aria-hidden="true">▶</span>
         </a>
         <div class="feature-info">
           <p class="eyebrow">Independent film / 2026</p>
           <h3 lang="ja">何故</h3>
-          <p data-ja>自主制作映画・約15分<br />監督・脚本　髙木創宇</p>
-          <p data-en hidden>Independent film · Approx. 15 min<br />Written and directed by So Takagi</p>
+          <p class="film-synopsis" data-ja>故郷の島に帰った少年が、亡くなった幼なじみと再会する物語。</p>
+          <p class="film-synopsis" data-en hidden>A teenager returns to his home island and reunites with a childhood friend who died.</p>
+          <p class="film-meta" data-ja>自主制作映画・約15分<br />監督・脚本　髙木創宇</p>
+          <p class="film-meta" data-en hidden>Independent film · Approx. 15 min<br />Written and directed by So Takagi</p>
           <a class="button dark-button" href="https://youtu.be/nBYcPVsTUrs" target="_blank" rel="noopener noreferrer"><span data-ja>YouTubeで本編を見る</span><span data-en hidden>Watch on YouTube</span></a>
         </div>
       </article>
@@ -148,7 +152,17 @@ const team = [
   .studio-intro.zooming video { transform: scale(2.3); }
   .studio-intro video { width: 100%; height: 100%; object-fit: contain; transform: scale(1); transform-origin: center; transition: transform .78s cubic-bezier(.49,.07,.42,1); }
   .studio-intro button { position: absolute; bottom: max(1rem, env(safe-area-inset-bottom)); right: max(1rem, env(safe-area-inset-right)); background: #101010; }
-  .earlier-film { margin-top: clamp(2rem, 6vw, 5rem); }
+  #works .film-image { aspect-ratio: 16 / 9; }
+  .film-synopsis { max-width: 34ch; font-weight: 600; line-height: 1.65; }
+  .film-meta { margin-top: .9rem; font-size: .9rem; color: #54504b; }
+  .earlier-film {
+    margin-top: clamp(2rem, 5vw, 4rem);
+    padding-top: clamp(2rem, 5vw, 4rem);
+    border-top: 1px solid #c9c4ba;
+  }
+  @media (max-width: 760px) {
+    #works .featured { gap: 1.15rem; }
+  }
 
   .film-controls { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .75rem; }
   .film-dialog iframe { width: 100%; display: block; aspect-ratio: 16 / 9; border: 0; margin-top: .75rem; background: #000; }
