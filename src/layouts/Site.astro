@@ -1,7 +1,8 @@
 ---
 const base = import.meta.env.BASE_URL;
-const { faq = false } = Astro.props;
-const title = faq ? "FAQ — Studio Zbac" : "Studio Zbac — Independent Films from Hiroshima";
+const { faq = false, blog = false } = Astro.props;
+const subpage = faq || blog;
+const title = faq ? "FAQ — Studio Zbac" : blog ? "Blog — Studio Zbac" : "Studio Zbac — Independent Films from Hiroshima";
 ---
 <!doctype html>
 <html lang="ja">
@@ -16,9 +17,9 @@ const title = faq ? "FAQ — Studio Zbac" : "Studio Zbac — Independent Films f
 <body>
   <a class="skip" href="#main">本文へ / Skip to content</a>
   <header class="bar">
-    <a class="brand" href={faq ? base + "#home" : "#home"} aria-label="Studio Zbac — Home">Studio Zbac</a>
+    <a class="brand" href={subpage ? base + "#home" : "#home"} aria-label="Studio Zbac — Home">Studio Zbac</a>
     <nav aria-label="Main">
-      <a href={faq ? base + "#home" : "#home"}>Home</a><a href={faq ? base + "#works" : "#works"}>Works</a><a href={faq ? base + "#about" : "#about"}>About</a><a href={faq ? base + "#contact" : "#contact"}>Contact</a><a href={base + "faq/"} aria-current={faq ? "page" : undefined}>FAQ</a>
+      <a href={subpage ? base + "#home" : "#home"}>Home</a><a href={subpage ? base + "#works" : "#works"}>Works</a><a href={subpage ? base + "#about" : "#about"}>About</a><a href={subpage ? base + "#contact" : "#contact"}>Contact</a><a href={base + "faq/"} aria-current={faq ? "page" : undefined}>FAQ</a><a href={base + "blog/"} aria-current={blog ? "page" : undefined}>Blog</a>
     </nav>
     <div class="language" role="group" aria-label="Language">
       <button type="button" data-lang="ja" aria-pressed="true">JA</button>
@@ -27,7 +28,7 @@ const title = faq ? "FAQ — Studio Zbac" : "Studio Zbac — Independent Films f
   </header>
     <slot />
 
-  <footer><span>© 2026 Studio Zbac</span><a href={faq ? base + "#home" : "#home"}><span data-ja>トップへ戻る</span><span data-en hidden>Back to top</span></a></footer>
+  <footer><span>© 2026 Studio Zbac</span><a href={subpage ? base + "#home" : "#home"}><span data-ja>トップへ戻る</span><span data-en hidden>Back to top</span></a></footer>
 <script>
   import gsap from 'gsap';
   import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -96,14 +97,11 @@ const title = faq ? "FAQ — Studio Zbac" : "Studio Zbac — Independent Films f
   .language { justify-self: end; gap: .15rem; }
   .language button { padding: .4rem .45rem; border: 0; background: none; color: #b5b5b5; cursor: pointer; font-size: .875rem; }
   .language button[aria-pressed="true"] { color: #fff; text-decoration: underline; text-underline-offset: .28rem; }
-  .hero { min-height: min(790px, 84svh); display: grid; align-items: end; isolation: isolate; position: relative; overflow: hidden; }
-  .hero-image { position: absolute; inset: 0 0 0 auto; height: 100%; width: 66%; object-fit: cover; object-position: center; z-index: -2; }
-  .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg,#0e0e0e 22%,transparent 76%),linear-gradient(0deg,#0e0e0e 0%,transparent 47%); z-index: -1; }
+  .hero { background: #000; min-height: min(790px, 84svh); display: grid; align-items: end; isolation: isolate; position: relative; overflow: hidden; }
   .hero-content { padding: clamp(4rem, 10vh, 8rem) var(--gutter) clamp(2.5rem, 6vh, 4.5rem); }
   .eyebrow { font-size: .875rem; text-transform: uppercase; letter-spacing: .13em; font-weight: 700; }
   .hero h1 { font-size: clamp(5rem, 15vw, 14rem); line-height: .77; letter-spacing: -.087em; font-weight: 900; margin: 2rem 0 2.5rem; }
   .hero h1 span { color: var(--accent); }
-  .hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
   .hero-dialog { width: min(62rem, calc(100% - 2rem)); padding: 1rem; border: 1px solid #555; background: #111; color: white; }
   .hero-dialog::backdrop { background: #000c; }
   .hero-dialog video { display: block; width: 100%; margin-top: .75rem; }
@@ -121,10 +119,9 @@ const title = faq ? "FAQ — Studio Zbac" : "Studio Zbac — Independent Films f
   .film-image img { width: 100%; height: 100%; object-fit: contain; transition: transform .4s; }
   .film-image:hover img { transform: scale(1.04); }
   .play { position: absolute; bottom: .9rem; right: .9rem; display: grid; place-items: center; border-radius: 50%; width: 3.6rem; height: 3.6rem; background: #111e; color: white; border: 1px solid #fff; }
-  .feature-info h3, .archive h3 { font-size: clamp(2rem, 4vw, 4rem); letter-spacing: -.06em; margin: .5rem 0; }
+  .feature-info h3 { font-size: clamp(2rem, 4vw, 4rem); letter-spacing: -.06em; margin: .5rem 0; }
   .feature-info .button { margin-top: 1.4rem; }
   .dark-button:hover { color: #f4f2ed; background: #111; }
-  .archive { margin-top: 2.5rem; padding: 1rem 0; border-top: 1px solid #aaa69d; display: flex; justify-content: space-between; align-items: center; }
   .about { background: #eae7df; }
   .about-grid { grid-template-columns: 1fr 1.2fr; }
   .studio-mark { width: min(100%, 23rem); margin-inline: auto; border-radius: 2px; }
@@ -135,12 +132,10 @@ const title = faq ? "FAQ — Studio Zbac" : "Studio Zbac — Independent Films f
   footer { padding: 1.3rem var(--gutter); border-top: 1px solid #484848; display: flex; justify-content: space-between; gap: 1rem; font-size: .875rem; }
   @media (max-width: 690px) {
     .bar { grid-template-columns: 1fr auto; gap: .65rem; }
-    nav { grid-column: 1/-1; grid-row: 2; justify-content: space-between; gap: .4rem; font-size: clamp(.72rem, 3.3vw, .875rem); }
+    nav { grid-column: 1/-1; grid-row: 2; justify-content: space-between; gap: .4rem; font-size: clamp(.69rem, 2.8vw, .875rem); }
     nav a { min-height: 34px; display: flex; align-items: center; }
     .section-top { align-items: baseline; flex-wrap: wrap; }
     .hero { min-height: 72svh; }
-    .hero-image { width: 100%; }
-    .hero::after { background: linear-gradient(0deg,#0e0e0e 1%,#0e0e0e35 98%); }
     .hero-bottom { flex-direction: column; }
     .featured,.about-grid { grid-template-columns: 1fr; }
     .studio-mark { max-width: 25rem; }

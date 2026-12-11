@@ -1,0 +1,64 @@
+---
+import Site from '../layouts/Site.astro';
+const feed = import.meta.env.BASE_URL + 'blog/posts.json';
+---
+<Site blog>
+  <main id="main" class="section light journal">
+    <div class="section-top">
+      <h1>Blog</h1>
+      <span><span data-ja>制作日誌・お知らせ</span><span data-en hidden>Production notes and news</span></span>
+    </div>
+    <div id="blog-posts" data-feed={feed}></div>
+    <p id="blog-status" role="status"><span data-ja>記事を読み込んでいます。</span><span data-en hidden>Loading posts.</span></p>
+    <noscript>記事の表示にはJavaScriptが必要です。 / JavaScript is required to display posts.</noscript>
+  </main>
+</Site>
+<script>
+  const list = document.querySelector<HTMLElement>('#blog-posts');
+  const status = document.querySelector<HTMLElement>('#blog-status');
+
+  function showStatus(ja: string, en: string) {
+    if (!status) return;
+    status.querySelector('[data-ja]')!.textContent = ja;
+    status.querySelector('[data-en]')!.textContent = en;
+  }
+
+  async function showPosts() {
+    if (!list || !status || !list.dataset.feed) return;
+    try {
+      const response = await fetch(list.dataset.feed, { cache: 'no-cache' });
+      if (!response.ok) throw new Error('Blog feed unavailable');
+      const posts = await response.json();
+      if (!Array.isArray(posts)) throw new Error('Invalid blog feed');
+      if (!posts.length) {
+        showStatus('公開された記事はまだありません。', 'No posts have been published yet.');
+        return;
+      }
+      posts.sort((a, b) => String(b.date).localeCompare(String(a.date)));
+      for (const { date, title, body } of posts) {
+        const article = document.createElement('article');
+        article.lang = 'ja';
+        const time = document.createElement('time');
+        time.dateTime = date;
+        time.textContent = date;
+        const heading = document.createElement('h2');
+        heading.textContent = title;
+        const content = document.createElement('p');
+        content.textContent = body;
+        article.append(time, heading, content);
+        list.append(article);
+      }
+      status.hidden = true;
+    } catch {
+      showStatus('記事を読み込めませんでした。時間をおいて再読み込みしてください。', 'Posts could not be loaded. Please try again later.');
+    }
+  }
+  void showPosts();
+</script>
+<style>
+  .journal { min-height: 75vh; }
+  h1 { font-size: clamp(4rem, 10vw, 9rem); line-height: .85; letter-spacing: -.08em; }
+  .journal :global(article) { max-width: 48rem; padding: 1.5rem 0 2.5rem; border-bottom: 1px solid #aaa69d; }
+  .journal :global(article h2) { margin: .35rem 0 1rem; font-size: clamp(1.5rem, 4vw, 2.5rem); overflow-wrap: anywhere; }
+  .journal :global(article p) { white-space: pre-wrap; overflow-wrap: anywhere; }
+</style>

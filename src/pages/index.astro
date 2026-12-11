@@ -10,23 +10,21 @@ const socialLinks = [
 const team = ['髙木創宇', '河田弘千', '水上雄太', '鎌田桜輔'];
 ---
 <Site>
+<dialog class="studio-intro" id="studio-intro" aria-label="Studio Zbac opening">
+  <video data-src={asset + "studio-opening.mp4"} muted playsinline preload="none" aria-hidden="true"></video>
+  <button class="button opening-button" type="button"><span data-ja>スキップ</span><span data-en hidden>Skip</span></button>
+</dialog>
 <main id="main">
     <section id="home" class="hero" aria-labelledby="studio-title">
-      <video class="hero-image" id="opening-background" src={asset + "studio-opening.mp4"} poster={asset + "studio-icon.webp"} muted playsinline preload="none" aria-hidden="true"></video>
       <div class="hero-content">
         <p class="eyebrow">Independent film production / Hiroshima</p>
         <h1 id="studio-title">Studio<br />Zbac<span>.</span></h1>
         <div class="hero-bottom">
           <p><span data-ja>広島を拠点に、自主映画と映像を制作しています。</span><span data-en hidden>Independent films and moving images from Hiroshima, Japan.</span></p>
-          <div class="hero-actions"><a class="button" href="#works"><span data-ja>作品を見る</span><span data-en hidden>Explore works</span></a>
-          <button class="button opening-button" type="button" id="opening-play"><span data-ja>オープニングを再生</span><span data-en hidden>Play studio opening</span></button></div>
+          <a class="button" href="#works"><span data-ja>作品を見る</span><span data-en hidden>Explore works</span></a>
         </div>
       </div>
     </section>
-    <dialog class="hero-dialog" id="opening-dialog" aria-labelledby="opening-play">
-      <form method="dialog"><button class="button opening-button"><span data-ja>閉じる</span><span data-en hidden>Close</span></button></form>
-      <video id="opening-player" src={asset + "studio-opening.mp4"} controls playsinline preload="none"></video>
-    </dialog>
     <section class="light section" id="works" aria-labelledby="works-title">
       <div class="section-top" data-reveal><h2 id="works-title">Works</h2><span><span data-ja>作品</span><span data-en hidden>Selected films</span></span></div>
       <article class="featured" data-reveal>
@@ -51,7 +49,19 @@ const team = ['髙木創宇', '河田弘千', '水上雄太', '鎌田桜輔'];
         </div>
         <iframe title="記憶商店" data-source={filmEmbed} referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
       </dialog>
-      <article class="archive" data-reveal><h3 lang="ja">何故</h3><p data-ja>過去作品</p><p data-en hidden>Earlier work</p></article>
+      <article class="featured earlier-film" data-reveal>
+        <a class="film-image" href="https://youtu.be/nBYcPVsTUrs" target="_blank" rel="noopener noreferrer" aria-label="何故 / Watch on YouTube">
+          <img src={asset + "naze-thumbnail.webp"} alt="何故" loading="lazy" />
+          <span class="play" aria-hidden="true">▶</span>
+        </a>
+        <div class="feature-info">
+          <p class="eyebrow">Independent film / 2026</p>
+          <h3 lang="ja">何故</h3>
+          <p data-ja>自主制作映画・約15分</p>
+          <p data-en hidden>Independent film · Approx. 15 min</p>
+          <a class="button dark-button" href="https://youtu.be/nBYcPVsTUrs" target="_blank" rel="noopener noreferrer"><span data-ja>YouTubeで本編を見る</span><span data-en hidden>Watch on YouTube</span></a>
+        </div>
+      </article>
     </section>
     <section class="light section about" id="about" aria-labelledby="about-title">
       <div class="section-top" data-reveal><h2 id="about-title">About</h2><span><span data-ja>制作団体</span><span data-en hidden>The studio</span></span></div>
@@ -83,18 +93,32 @@ const team = ['髙木創宇', '河田弘千', '水上雄太', '鎌田桜輔'];
   </main>
 </Site>
 <script>
-  const background = document.querySelector<HTMLVideoElement>('#opening-background');
-  const dialog = document.querySelector<HTMLDialogElement>('#opening-dialog');
-  const player = document.querySelector<HTMLVideoElement>('#opening-player');
-  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    void background?.play().catch(() => {});
+  const intro = document.querySelector<HTMLDialogElement>('#studio-intro');
+  const introVideo = intro?.querySelector('video');
+  let alreadyPlayed = false;
+  try { alreadyPlayed = sessionStorage.getItem('studio-zbac-intro') === 'seen'; } catch {}
+  if (intro && introVideo && !alreadyPlayed && !location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const finish = () => {
+      if (intro.classList.contains('fading')) return;
+      clearTimeout(watchdog);
+      introVideo.pause();
+      intro.classList.add('fading');
+      window.setTimeout(() => intro.close(), 650);
+    };
+    const watchdog = window.setTimeout(finish, 5500);
+    intro.addEventListener('cancel', event => {
+      event.preventDefault();
+      finish();
+    });
+    intro.querySelector('button')?.addEventListener('click', finish);
+    introVideo.addEventListener('ended', finish, { once: true });
+    introVideo.addEventListener('error', finish, { once: true });
+    intro.showModal();
+    try { sessionStorage.setItem('studio-zbac-intro', 'seen'); } catch {}
+    introVideo.src = introVideo.dataset.src ?? '';
+    introVideo.muted = true;
+    void introVideo.play().catch(finish);
   }
-  document.querySelector('#opening-play')?.addEventListener('click', () => {
-    background?.pause();
-    dialog?.showModal();
-    void player?.play().catch(() => {});
-  });
-  dialog?.addEventListener('close', () => player?.pause());
 
   const filmCover = document.querySelector<HTMLAnchorElement>('#film-cover');
   const filmDialog = document.querySelector<HTMLDialogElement>('#film-dialog');
@@ -113,6 +137,13 @@ const team = ['髙木創宇', '河田弘千', '水上雄太', '鎌田桜輔'];
   }
 </script>
 <style>
+  .studio-intro { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #000; color: #fff; opacity: 1; transition: opacity .6s ease; overflow: hidden; }
+  .studio-intro::backdrop { background: transparent; }
+  .studio-intro.fading { opacity: 0; }
+  .studio-intro video { width: 100%; height: 100%; object-fit: contain; }
+  .studio-intro button { position: absolute; bottom: max(1rem, env(safe-area-inset-bottom)); right: max(1rem, env(safe-area-inset-right)); background: #101010; }
+  .earlier-film { margin-top: clamp(2rem, 6vw, 5rem); }
+
   .film-controls { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .75rem; }
   .film-dialog iframe { width: 100%; display: block; aspect-ratio: 16 / 9; border: 0; margin-top: .75rem; background: #000; }
   .social-links { list-style: none; padding: 0; margin: 2.2rem 0 0; display: flex; flex-wrap: wrap; gap: .75rem; }
