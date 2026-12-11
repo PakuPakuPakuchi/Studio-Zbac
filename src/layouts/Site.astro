@@ -123,11 +123,13 @@ const title = faq ? "FAQ — Studio Zbac" : blog ? "Blog — Studio Zbac" : "Stu
   .feature-info .button { margin-top: 1.4rem; }
   .dark-button:hover { color: #f4f2ed; background: #111; }
   .about { background: #eae7df; }
-  .about-grid { grid-template-columns: 1fr 1.2fr; }
+  .about-grid { grid-template-columns: minmax(0,.85fr) minmax(0,1.25fr); }
   .studio-mark { width: min(100%, 23rem); margin-inline: auto; border-radius: 2px; }
-  .lead { font-size: clamp(1.3rem, 2.8vw, 2rem); font-weight: 700; margin-bottom: .7rem; }
+  .lead { font-size: clamp(1.2rem, 2.35vw, 1.85rem); line-height: 1.55; font-weight: 700; margin-bottom: 1rem; text-wrap: pretty; }
+  .lead-name { display: block; }
+  .about-grid p[lang], .about-grid p[data-ja], .about-grid p[data-en] { overflow-wrap: anywhere; }
   .members-title { margin-top: 1.6rem; }
-  .members { display: flex; flex-wrap: wrap; gap: .5rem 1.2rem; padding: 0; list-style: none; }
+  .members { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); gap: .5rem 1rem; padding: 0; list-style: none; }
   .email { display: inline-block; overflow-wrap: anywhere; margin-top: .7rem; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .13em; font-size: clamp(1.5rem, 5vw, 5rem); letter-spacing: -.05em; }
   footer { padding: 1.3rem var(--gutter); border-top: 1px solid #484848; display: flex; justify-content: space-between; gap: 1rem; font-size: .875rem; }
   @media (max-width: 690px) {
