@@ -1,4 +1,5 @@
 ---
+const Heading = Astro.props.embedded ? "h2" : "h1";
 const asset = import.meta.env.BASE_URL;
 const questions = [
   ['公式キャラクター「サキ」の名前はどうやって決まったの？', 'How did Studio Zbac’s official character, Saki, get her name?', '「サキ」は、大崎上島（おおさきかみじま）の「さき」に由来します。', 'Saki takes her name from the “saki” in Ōsakikamijima (大崎上島).', '010'],
@@ -10,7 +11,7 @@ const questions = [
 ];
 ---
 <section class="section light faq-page" id="faq" aria-labelledby="faq-title">
-  <div class="section-top"><h1 id="faq-title">FAQ</h1><span><span data-ja>よくある質問</span><span data-en hidden>Frequently asked questions</span></span></div>
+  <div class="section-top"><Heading id="faq-title">FAQ</Heading><span><span data-ja>よくある質問</span><span data-en hidden>Frequently asked questions</span></span></div>
   <div class="faq-grid">
     <figure class="faq-guide">
       <div class="faq-portrait">

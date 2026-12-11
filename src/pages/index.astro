@@ -1,5 +1,6 @@
 ---
 import Site from "../layouts/Site.astro";
+import Faq from "../components/Faq.astro";
 const asset = import.meta.env.BASE_URL;
 const film = 'https://youtu.be/17zDhVk8LEk';
 const filmEmbed = 'https://www.youtube-nocookie.com/embed/17zDhVk8LEk?autoplay=1';
@@ -86,6 +87,7 @@ const team = [
         </div>
       </div>
     </section>
+    <Faq embedded />
     <section class="section contact" id="contact" aria-labelledby="contact-title">
       <div class="section-top" data-reveal><h2 id="contact-title">Contact</h2><span><span data-ja>お問い合わせ</span><span data-en hidden>Get in touch</span></span></div>
       <div data-reveal>

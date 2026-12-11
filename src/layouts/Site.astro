@@ -19,7 +19,7 @@ const title = faq ? "FAQ — Studio Zbac" : blog ? "Blog — Studio Zbac" : "Stu
   <header class="bar">
     <a class="brand" href={subpage ? base + "#home" : "#home"} aria-label="Studio Zbac — Home">Studio Zbac</a>
     <nav aria-label="Main">
-      <a href={subpage ? base + "#home" : "#home"}>Home</a><a href={subpage ? base + "#works" : "#works"}>Works</a><a href={subpage ? base + "#about" : "#about"}>About</a><a href={subpage ? base + "#contact" : "#contact"}>Contact</a><a href={base + "faq/"} aria-current={faq ? "page" : undefined}>FAQ</a><a href={base + "blog/"} aria-current={blog ? "page" : undefined}>Blog</a>
+      <a href={subpage ? base + "#home" : "#home"}>Home</a><a href={subpage ? base + "#works" : "#works"}>Works</a><a href={subpage ? base + "#about" : "#about"}>About</a><a href={faq ? base + "faq/" : subpage ? base + "#faq" : "#faq"} aria-current={faq ? "page" : undefined}>FAQ</a><a href={subpage ? base + "#contact" : "#contact"}>Contact</a><a href={base + "blog/"} aria-current={blog ? "page" : undefined}>Blog</a>
     </nav>
     <div class="language" role="group" aria-label="Language">
       <button type="button" data-lang="ja" aria-pressed="true">JA</button>
