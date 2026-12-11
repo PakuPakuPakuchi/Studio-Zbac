@@ -13,7 +13,13 @@ const questions = [
   <div class="section-top"><h1 id="faq-title">FAQ</h1><span><span data-ja>よくある質問</span><span data-en hidden>Frequently asked questions</span></span></div>
   <div class="faq-grid">
     <figure class="faq-guide">
-      <img id="faq-character" src={asset + "character-014.webp"} data-default-image={asset + "character-014.webp"} alt="Studio Zbac公式キャラクター「サキ」" width="420" height="500" />
+      <div class="faq-portrait">
+        <img id="faq-character" src={asset + "character-014.webp"} data-default-image={asset + "character-014.webp"} alt="" width="420" height="500" />
+      </div>
+      <figcaption>
+        <span data-ja>Studio Zbac公式キャラクター「サキ」</span>
+        <span data-en hidden>Saki, the official Studio Zbac character</span>
+      </figcaption>
     </figure>
     <div class="faq-list">
       {questions.map(([ja, en, answerJa, answerEn, expression, link]) => (
@@ -33,8 +39,7 @@ const questions = [
 </section>
 <script>
   const character = document.querySelector<HTMLImageElement>('#faq-character');
-  const asset = import.meta.env.BASE_URL;
-const questions = Array.from(document.querySelectorAll<HTMLDetailsElement>('.faq-list details'));
+  const questions = Array.from(document.querySelectorAll<HTMLDetailsElement>('.faq-list details'));
   questions.forEach(question => question.addEventListener('toggle', () => {
     const expression = questions.find(item => item.open)?.dataset.expression;
     if (character) character.src = expression ?? character.dataset.defaultImage ?? character.src;
@@ -44,11 +49,14 @@ const questions = Array.from(document.querySelectorAll<HTMLDetailsElement>('.faq
   .faq-page { min-height: 77vh; }
   h1 { font-size: clamp(4.3rem, 11vw, 10rem); line-height: .85; letter-spacing: -.08em; }
   .faq-grid { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.8fr); align-items: start; gap: clamp(1rem, 4vw, 4rem); }
-  .faq-guide { margin: 0; display: grid; place-items: center; position: sticky; top: 7rem; isolation: isolate; }
-  .faq-guide::before { content: "?"; z-index: -1; position: absolute; color: #ddd7eb; font-family: Georgia, serif; font-weight: bold; font-size: clamp(13rem, 32vw, 30rem); line-height: .8; transform: rotate(-11deg) translate(-13%, -8%); }
-  .faq-guide::after { content: ""; z-index: -2; position: absolute; width: 78%; aspect-ratio: 1; border: 1px solid #c7bed8; border-radius: 50%; }
+  .faq-guide { margin: 0; display: grid; position: sticky; top: 7rem; }
+  .faq-portrait { display: grid; place-items: center; position: relative; isolation: isolate; }
+  .faq-guide figcaption { margin-top: .55rem; text-align: center; font-size: .9rem; font-weight: 700; line-height: 1.55; }
+  .faq-grid:has(details[open]) .faq-portrait::before { content: "!"; }
+  .faq-portrait::before { content: "?"; z-index: -1; position: absolute; color: #ddd7eb; font-family: Georgia, serif; font-weight: bold; font-size: clamp(13rem, 32vw, 30rem); line-height: .8; transform: rotate(-11deg) translate(-13%, -8%); }
+  .faq-portrait::after { content: ""; z-index: -2; position: absolute; width: 78%; aspect-ratio: 1; border: 1px solid #c7bed8; border-radius: 50%; }
   .faq-list { position: relative; z-index: 1; }
-  .faq-guide img { width: min(92%, 360px); height: auto; aspect-ratio: 420 / 500; object-fit: contain; transform: translateX(8%); }
+  .faq-portrait img { width: min(92%, 360px); height: auto; aspect-ratio: 420 / 500; object-fit: contain; transform: translateX(8%); }
   details { border-bottom: 1px solid #aaa69d; }
   details:first-child { border-top: 1px solid #aaa69d; }
   summary { display: grid; grid-template-columns: auto 1fr auto; align-items: baseline; gap: .85rem; list-style: none; padding: 1.25rem .25rem; font-weight: 700; cursor: pointer; }
@@ -60,10 +68,12 @@ const questions = Array.from(document.querySelectorAll<HTMLDetailsElement>('.faq
   .answer a { text-decoration: underline; overflow-wrap: anywhere; }
   @media (max-width: 650px) {
     .faq-grid { grid-template-columns: minmax(0,1fr); gap: 0; }
-    .faq-guide { position: relative; top: auto; place-items: end end; padding-right: .75rem; margin-top: -1rem; }
-    .faq-guide img { width: min(45%, 164px); transform: translateY(.65rem); }
-    .faq-guide::before { right: 3rem; font-size: 10rem; transform: rotate(-11deg); }
-    .faq-guide::after { right: 1.25rem; width: min(38%, 142px); }
+    .faq-guide { position: relative; top: auto; padding-right: .75rem; margin: -1rem 0 1.15rem; }
+    .faq-portrait { place-items: end end; }
+    .faq-guide figcaption { text-align: right; }
+    .faq-portrait img { width: min(45%, 164px); transform: none; }
+    .faq-portrait::before { right: 3rem; font-size: 10rem; transform: rotate(-11deg); }
+    .faq-portrait::after { right: 1.25rem; width: min(38%, 142px); }
     summary { min-height: 48px; }
   }
 </style>
