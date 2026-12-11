@@ -1,6 +1,7 @@
 ---
 const asset = import.meta.env.BASE_URL;
 const questions = [
+  ['公式キャラクター「サキ」の名前はどうやって決まったの？', 'How did Studio Zbac’s official character, Saki, get her name?', '「サキ」という名前は、大崎上島（おおさきかみじま）の「おおさき」の「さき」から生まれました。', 'Saki takes her name from the “saki” in Ōsakikamijima (大崎上島).', '010'],
   ['Studio Zbacとは？', 'What is Studio Zbac?', '広島を拠点に、自主映画や映像を制作している団体です。', 'We are an independent filmmaking collective based in Hiroshima, Japan.', '010'],
   ['Studio Zbacはどう読みますか？', 'How do you pronounce Studio Zbac?', '「スタジオ・ズバック」と読みます。', 'In Japanese, it is pronounced “Studio Zubakku.”', '005'],
   ['『記憶商店』はどこで見られますか？', 'Where can I watch 記憶商店?', '約41分の本編をYouTubeでご覧いただけます。', 'The full film runs approximately 41 minutes and is available on YouTube.', '013', 'https://youtu.be/17zDhVk8LEk'],
@@ -12,7 +13,7 @@ const questions = [
   <div class="section-top"><h1 id="faq-title">FAQ</h1><span><span data-ja>よくある質問</span><span data-en hidden>Frequently asked questions</span></span></div>
   <div class="faq-grid">
     <figure class="faq-guide">
-      <img id="faq-character" src={asset + "character-014.webp"} data-default-image={asset + "character-014.webp"} alt="Studio Zbacのキャラクター" width="420" height="500" />
+      <img id="faq-character" src={asset + "character-014.webp"} data-default-image={asset + "character-014.webp"} alt="Studio Zbac公式キャラクター「サキ」" width="420" height="500" />
     </figure>
     <div class="faq-list">
       {questions.map(([ja, en, answerJa, answerEn, expression, link]) => (

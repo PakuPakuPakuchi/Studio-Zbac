@@ -7,7 +7,12 @@ const socialLinks = [
   { title: 'YouTube', handle: '@StudioZbac', url: 'https://www.youtube.com/@StudioZbac' },
   { title: 'Instagram', handle: '@studiobac', url: 'https://www.instagram.com/studiobac/' }
 ];
-const team = ['髙木創宇', '河田弘千', '水上雄太', '鎌田桜輔'];
+const team = [
+  { ja: '髙木創宇', en: 'So Takagi' },
+  { ja: '河田弘千', en: 'Hirokazu Kawada' },
+  { ja: '水上雄太', en: 'Yuta Mizukami' },
+  { ja: '鎌田桜輔', en: 'Osuke Kamata' }
+];
 ---
 <Site>
 <dialog class="studio-intro" id="studio-intro" aria-label="Studio Zbac opening">
@@ -73,7 +78,7 @@ const team = ['髙木創宇', '河田弘千', '水上雄太', '鎌田桜輔'];
           <p data-ja>自主映画を中心に、企画・脚本から撮影、編集、音楽制作まで手がけています。</p>
           <p data-en hidden>We make independent films, working across development, screenwriting, cinematography, editing and music.</p>
           <h3 class="eyebrow members-title"><span data-ja>メンバー</span><span data-en hidden>Members</span></h3>
-          <ul class="members">{team.map(name => <li lang="ja">{name}</li>)}</ul>
+          <ul class="members">{team.map(({ ja, en }) => <li><span data-ja lang="ja">{ja}</span><span data-en lang="en" hidden>{en}</span></li>)}</ul>
         </div>
       </div>
     </section>
