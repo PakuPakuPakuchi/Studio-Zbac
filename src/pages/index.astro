@@ -89,16 +89,16 @@ const team = [
         <ul class="team-names" role="list">
           {team.map(({ ja, en, x, y }) => (
             <li>
-              <div class="portrait" aria-hidden="true">
-                <img src={asset + "studio-zbac-team.webp"} style={`--crop-x: -${x}%; --crop-y: -${y}%`} alt="" loading="lazy" />
-              </div>
-              <div class="name">
+              <button type="button" aria-pressed="false" aria-controls="team-photo" data-x={x} data-y={y}>
                 <span lang="ja">{ja}</span>
                 <span lang="en">{en}</span>
-              </div>
+              </button>
             </li>
           ))}
         </ul>
+        <div class="team-frame">
+          <img id="team-photo" src={asset + "studio-zbac-team.webp"} alt="Studio Zbac" width="2048" height="1365" loading="lazy" />
+        </div>
       </div>
     </section>
     <Faq embedded />
@@ -118,6 +118,54 @@ const team = [
   </main>
 </Site>
 <script>
+  const members = document.querySelector<HTMLElement>('.team')!;
+  const photo = members.querySelector<HTMLImageElement>('#team-photo')!;
+  const controls = members.querySelectorAll<HTMLButtonElement>('button');
+
+  function showMember(selected?: HTMLButtonElement) {
+    controls.forEach(button => button.setAttribute('aria-pressed', String(button === selected)));
+    if (!selected) {
+      photo.style.removeProperty('transform');
+      return;
+    }
+    // Limit the pan to the extra space created by the zoom.
+    const zoom = 1.3;
+    const limit = (zoom - 1) * 50;
+    const pan = (offset: number) => Math.max(-limit, Math.min(limit, offset));
+    const x = pan(50 - Number(selected.dataset.x) * zoom);
+    const y = pan(36 - Number(selected.dataset.y) * zoom);
+    photo.style.transform = `translate(${x}%, ${y}%) scale(${zoom})`;
+  }
+
+  controls.forEach(button => {
+    button.addEventListener('pointerenter', event => {
+      if (event.pointerType === 'mouse') showMember(button);
+    });
+    button.addEventListener('pointerleave', event => {
+      if (event.pointerType === 'mouse') showMember();
+    });
+    button.addEventListener('focus', () => {
+      if (button.matches(':focus-visible')) showMember(button);
+    });
+    button.addEventListener('blur', () => showMember());
+    button.addEventListener('click', event => {
+      const toggleOff = event instanceof PointerEvent && event.pointerType === 'touch'
+        && button.getAttribute('aria-pressed') === 'true';
+      showMember(toggleOff ? undefined : button);
+    });
+  });
+  members.addEventListener('keydown', event => {
+    if (event.key === 'Escape') showMember();
+  });
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      members.classList.add('revealed');
+      observer.disconnect();
+    });
+    observer.observe(members);
+  }
+
   const intro = document.querySelector<HTMLDialogElement>('#studio-intro');
   const introVideo = intro?.querySelector('video');
   let alreadyPlayed = false;
@@ -164,46 +212,59 @@ const team = [
 <style>
   #about .about-grid { grid-template-columns: auto minmax(0, 1fr); gap: clamp(1rem, 3vw, 2.5rem); }
   #about .studio-mark { width: clamp(4rem, 10vw, 8rem); }
-  .team { margin-top: clamp(2rem, 5vw, 4rem); }
-  .team-names {
+  .team {
+    display: grid;
+    grid-template-columns: minmax(15rem, 1fr) minmax(0, 2fr);
+    gap: 1rem clamp(2rem, 5vw, 5rem);
+    margin-top: clamp(2rem, 5vw, 4rem);
+  }
+  .team-frame { grid-area: 1 / 2 / 3 / 3; overflow: hidden; align-self: center; }
+  #team-photo { width: 100%; height: auto; }
+  #team-title { align-self: end; }
+  .team-names { list-style: none; padding: 0; margin: 0; }
+  .team-names li { border-top: 1px solid #bbb7ae; }
+  .team-names li:last-child { border-bottom: 1px solid #bbb7ae; }
+  .team-names button {
     display: flex;
-    gap: 2px;
-    margin: 1rem 0 0;
-    padding: 0;
-    background: #171715;
-    color: #f5f2e9;
-    list-style: none;
+    flex-direction: column;
+    text-align: left;
+    width: 100%;
+    padding: .8rem 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    font-size: clamp(1.15rem, 2vw, 2rem);
+    font-weight: 700;
+    line-height: 1.4;
   }
-  .team-names li { flex: 1 1 0; min-width: 0; }
-  .portrait { position: relative; overflow: hidden; height: clamp(16rem, 31vw, 34rem); }
-  .portrait img {
-    position: absolute;
-    top: 0;
-    left: 50%;
-    max-width: none;
-    width: auto;
-    height: 185%;
-    transform: translate(var(--crop-x), clamp(-45%, calc(21% + var(--crop-y)), 0%));
-    filter: saturate(.72);
+  :global(html[lang=en]) .team-names button { flex-direction: column-reverse; }
+  :global(html[lang=ja]) .team-names [lang=en],
+  :global(html[lang=en]) .team-names [lang=ja] {
+    font-size: .875rem;
+    color: #56534e;
+    font-weight: 400;
+    opacity: 0;
   }
-  .name { display: flex; flex-direction: column; gap: .25rem; padding: 1rem clamp(.75rem, 2vw, 2rem); }
-  .name span:first-child { font-size: clamp(1rem, 1.6vw, 1.6rem); font-weight: 700; }
-  .name span:last-child { color: #c9c4b8; font-size: .875rem; }
-  :global(html[lang="en"]) .name { flex-direction: column-reverse; }
-  :global(html[lang="en"]) .name span:first-child { font-size: .875rem; font-weight: 400; color: #c9c4b8; }
-  :global(html[lang="en"]) .name span:last-child { font-size: 1rem; font-weight: 700; color: inherit; }
-  @media (min-width: 761px) and (hover: hover) and (pointer: fine) {
-    .team-names li:hover { flex-grow: 1.45; }
-    .team-names li:hover img { filter: saturate(1); }
+  #about .team-names button[aria-pressed=true] span { opacity: 1; transform: translateX(.6rem); }
+  @media (max-width: 800px) {
+    .team { grid-template-columns: 1fr; }
+    .team-frame { grid-area: 2 / 1; }
+    .team-names { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1rem; }
+    .team-names li:last-child { border-bottom: 0; }
+    .team-names button { font-size: 1rem; padding-right: .65rem; }
   }
   @media (prefers-reduced-motion: no-preference) {
-    .team-names li { transition: flex-grow .35s ease; }
-    .portrait img { transition: filter .35s ease; }
+    #team-photo { transition: transform .75s cubic-bezier(.22,.7,.25,1); }
+    .team-names span { transition: transform .3s ease, opacity .3s ease; }
+    .revealed .team-frame { animation: unveil .85s ease-out; }
+    .revealed li { animation: enter-name .5s ease-out backwards; }
+    .revealed li:nth-child(2) { animation-delay: .1s; }
+    .revealed li:nth-child(3) { animation-delay: .2s; }
+    .revealed li:nth-child(4) { animation-delay: .3s; }
   }
-  @media (max-width: 760px) {
-    .team-names { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .portrait { height: clamp(11rem, 52vw, 22rem); }
-  }
+  @keyframes unveil { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+  @keyframes enter-name { from { opacity: 0; transform: translateY(.6rem); } }
   @media (max-width: 450px) {
     #about .about-grid { grid-template-columns: minmax(0, 1fr); }
     #about .studio-mark { margin-inline: 0; }
