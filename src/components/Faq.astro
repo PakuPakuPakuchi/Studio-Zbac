@@ -2,9 +2,10 @@
 const Heading = Astro.props.embedded ? "h2" : "h1";
 const asset = import.meta.env.BASE_URL;
 const questions = [
-  ['公式キャラクター「サキ」の名前はどうやって決まったの？', 'How did Studio Zbac’s official character, Saki, get her name?', '「サキ」は、大崎上島（おおさきかみじま）の「さき」に由来します。', 'Saki takes her name from the “saki” in Ōsakikamijima (大崎上島).', '010'],
   ['Studio Zbacとは？', 'What is Studio Zbac?', '広島を拠点に、自主映画や映像を制作している団体です。', 'We are an independent filmmaking collective based in Hiroshima, Japan.', '010'],
   ['Studio Zbacはどう読みますか？', 'How do you pronounce Studio Zbac?', '「スタジオ・ズバック」と読みます。', 'In Japanese, it is pronounced “Studio Zubakku.”', '005'],
+  ['Studio Zbacの名前の由来は何ですか？', 'Where does the name Studio Zbac come from?', '「Zbac」の名付け親は、メンバーの河田弘千です。AからZまで、アルファベットのすべての文字を使い、そこから生まれる無数の言葉で表現したい。そんな思いをこの名前に込めました。', 'Hirokazu Kawada, one of our members, came up with the name “Zbac.” It reflects our wish to express ourselves through the countless words we can form with every letter from A to Z.', '010'],
+  ['公式キャラクター「サキ」の名前はどうやって決まったの？', 'How did Studio Zbac’s official character, Saki, get her name?', '「サキ」は、大崎上島（おおさきかみじま）の「さき」に由来します。', 'Saki takes her name from the “saki” in Ōsakikamijima (大崎上島).', '010'],
   ['『記憶商店』はどこで見られますか？', 'Where can I watch 記憶商店?', '約41分の本編をYouTubeでご覧いただけます。', 'The full film runs approximately 41 minutes and is available on YouTube.', '013', 'https://youtu.be/17zDhVk8LEk'],
   ['どんな制作をしていますか？', 'What kind of work do you do?', '自主映画を中心に、企画・脚本から撮影、編集、音楽制作まで手がけています。', 'We work across development, screenwriting, cinematography, editing and music for independent films.', '011'],
   ['取材や共同制作について相談できますか？', 'How can I enquire about press or collaborations?', '企画やご相談の概要をメールでお送りください。', 'Email us with a brief description of your enquiry or project.', '014', 'mailto:studiozbac@gmail.com']
@@ -18,7 +19,7 @@ const questions = [
         <img id="faq-character" src={asset + "character-014.webp"} data-default-image={asset + "character-014.webp"} alt="" width="420" height="500" />
       </div>
       <figcaption>
-        <span data-ja>Studio Zbac公式キャラクター「サキ」</span>
+        <span data-ja>Studio Zbac公式キャラクター<wbr />「サキ」</span>
         <span data-en hidden>Saki, the official Studio Zbac character</span>
         <small class="illustration-credit">
           <span data-ja>イラスト</span><span data-en hidden>Illustration by</span>
@@ -52,11 +53,11 @@ const questions = [
   }));
 </script>
 <style>
-  .faq-page { min-height: 77vh; }
+  .faq-page .section-top > span { text-align: right; text-wrap: balance; }
   h1 { font-size: clamp(4.3rem, 11vw, 10rem); line-height: .85; letter-spacing: -.08em; }
   .faq-grid { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.8fr); align-items: start; gap: clamp(1rem, 4vw, 4rem); }
-  .faq-guide { margin: 0; display: grid; position: sticky; top: 7rem; }
-  .faq-portrait { display: grid; place-items: center; position: relative; isolation: isolate; }
+  .faq-guide { margin: 0; display: grid; grid-template-columns: minmax(0,1fr); position: sticky; top: 7rem; }
+  .faq-portrait { display: grid; place-items: center; grid-template-columns: minmax(0,1fr); position: relative; isolation: isolate; }
   .faq-guide figcaption { margin-top: .55rem; text-align: center; font-size: .9rem; font-weight: 700; line-height: 1.55; }
   .illustration-credit { display: block; margin-top: .25rem; color: #55524e; font-size: .75rem; font-weight: 400; }
   .illustration-credit a { text-decoration: underline; text-underline-offset: .15em; }
@@ -65,24 +66,38 @@ const questions = [
   .faq-portrait::before { content: "?"; z-index: -1; position: absolute; color: #ddd7eb; font-family: Georgia, serif; font-weight: bold; font-size: clamp(13rem, 32vw, 30rem); line-height: .8; transform: rotate(-11deg) translate(-13%, -8%); }
   .faq-portrait::after { content: ""; z-index: -2; position: absolute; width: 78%; aspect-ratio: 1; border: 1px solid #c7bed8; border-radius: 50%; }
   .faq-list { position: relative; z-index: 1; }
-  .faq-portrait img { width: min(92%, 360px); height: auto; aspect-ratio: 420 / 500; object-fit: contain; transform: translateX(8%); }
+  .faq-portrait img { width: min(92%, 360px); height: auto; aspect-ratio: 420 / 500; object-fit: contain; }
   details { border-bottom: 1px solid #aaa69d; }
   details:first-child { border-top: 1px solid #aaa69d; }
-  summary { display: grid; grid-template-columns: auto 1fr auto; align-items: baseline; gap: .85rem; list-style: none; padding: 1.25rem .25rem; font-weight: 700; cursor: pointer; }
+  .faq-list { --label: 1.6rem; --gap: clamp(.45rem, 1.2vw, 1rem); min-width: 0; }
+  summary, .answer {
+    display: grid;
+    grid-template-columns: var(--label) minmax(0, 1fr) 1.25rem;
+    align-items: baseline;
+    column-gap: var(--gap);
+    line-height: 1.75;
+    overflow-wrap: anywhere;
+  }
+  summary { list-style: none; padding: 1.15rem 0; font-weight: 700; cursor: pointer; }
+  summary > span:last-child { text-wrap: balance; }
   summary::-webkit-details-marker { display: none; }
-  summary::after { content: "+"; font-size: 1.3rem; line-height: 1; }
+  summary:focus-visible { outline: 2px solid #50436f; outline-offset: 2px; }
+  summary::after { content: "+"; text-align: center; align-self: center; font-size: 1.35rem; line-height: 1; }
   details[open] summary::after { content: "−"; }
-  .answer { display: grid; grid-template-columns: auto 1fr; gap: .85rem; padding: 0 .25rem 1.25rem; }
+  .answer { padding-bottom: 1.4rem; color: #423f39; }
   .answer-label, .question-label { color: #50436f; font-weight: 800; }
-  .answer a { text-decoration: underline; overflow-wrap: anywhere; }
-  @media (max-width: 650px) {
-    .faq-grid { grid-template-columns: minmax(0,1fr); gap: 0; }
-    .faq-guide { position: relative; top: auto; padding-right: .75rem; margin: -1rem 0 1.15rem; }
-    .faq-portrait { place-items: end end; }
-    .faq-guide figcaption { text-align: right; }
-    .faq-portrait img { width: min(45%, 164px); transform: none; }
-    .faq-portrait::before { right: 3rem; font-size: 10rem; transform: rotate(-11deg); }
-    .faq-portrait::after { right: 1.25rem; width: min(38%, 142px); }
-    summary { min-height: 48px; }
+  .answer a { display: inline-block; margin-top: .5rem; text-decoration: underline; text-underline-offset: .2em; }
+  .faq-guide figcaption { text-wrap: balance; }
+  .illustration-credit > * { white-space: nowrap; }
+  @media (max-width: 850px) {
+    .faq-grid { grid-template-columns: minmax(0,1fr); gap: 1.5rem; }
+    .faq-guide { position: static; grid-template-columns: clamp(5rem, 25vw, 8rem) minmax(0,1fr); align-items: center; gap: 1rem; }
+    .faq-guide figcaption { text-align: left; margin: 0; text-wrap: pretty; }
+    .faq-portrait img { width: 100%; }
+    .faq-portrait::before { font-size: clamp(5rem, 24vw, 8rem); }
+    .faq-portrait::after { width: 95%; }
+    .illustration-credit a + span { display: block; margin: 0; }
+    .answer { grid-template-columns: var(--label) minmax(0,1fr); }
+    summary { padding: 1rem 0; }
   }
 </style>
