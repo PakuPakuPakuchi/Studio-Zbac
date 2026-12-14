@@ -99,21 +99,21 @@ const team = [
       <div class="team" aria-labelledby="team-title">
         <h3 class="eyebrow" id="team-title"><span data-ja>メンバー</span><span data-en hidden>Members</span></h3>
         <ul class="team-names" role="list">
-          {team.map(({ ja, en, x, y, role, bio, film }) => (
+          {team.map(({ ja, en, x, y, role, bio, film }, i) => (
             <li>
-              <div class="identity">
+              <button type="button" aria-expanded="false" aria-controls={`profile-${i}`}>
                 <span class="portrait">
                   <img src={asset + "studio-zbac-team.webp"} alt="" loading="lazy"
                     style={`transform: translate(-${x}%, -${y}%)`} />
                 </span>
-                <div>
-                  <h4><span lang="ja">{ja}</span><span lang="en">{en}</span></h4>
-                  <strong><span data-ja>{role[0]}</span><span data-en hidden>{role[1]}</span></strong>
-                </div>
+                <span class="names"><span lang="ja">{ja.replace(' ', '')}</span><span lang="en">{en}</span></span>
+              </button>
+              <div class="profile" id={`profile-${i}`} hidden>
+                <strong><span data-ja>{role[0]}</span><span data-en hidden>{role[1]}</span></strong>
+                <p data-ja>{bio[0]}</p><p data-en hidden>{bio[1]}</p>
+                <p class="favorite" data-ja><b>好きな映画</b>『{film[0]}』</p>
+                <p class="favorite" data-en hidden><b>Favorite film</b> <i>{film[1]}</i></p>
               </div>
-              <p data-ja>{bio[0]}</p><p data-en hidden>{bio[1]}</p>
-              <p class="favorite" data-ja><b>好きな映画</b>『{film[0]}』</p>
-              <p class="favorite" data-en hidden><b>Favorite film</b> <i>{film[1]}</i></p>
             </li>
           ))}
         </ul>
@@ -136,6 +136,20 @@ const team = [
   </main>
 </Site>
 <script>
+  document.querySelectorAll<HTMLElement>('.team-names li').forEach(card => {
+    const button = card.querySelector('button')!;
+    const profile = card.querySelector<HTMLElement>('.profile')!;
+    function show(open: boolean) {
+      profile.hidden = !open;
+      button.setAttribute('aria-expanded', String(open));
+    }
+    button.onpointerenter = e => { if (e.pointerType === 'mouse') show(true); };
+    card.onpointerleave = e => { if (e.pointerType === 'mouse') show(false); };
+    button.onclick = () => show(profile.hidden);
+    button.onkeydown = e => { if (e.key === 'Escape') show(false); };
+    button.onblur = () => { if (!card.matches(':hover')) show(false); };
+  });
+
   const intro = document.querySelector<HTMLDialogElement>('#studio-intro');
   const introVideo = intro?.querySelector('video');
   let alreadyPlayed = false;
@@ -184,19 +198,40 @@ const team = [
   #about { --diameter: clamp(4rem, 10vw, 8rem); }
   #about .studio-mark, .portrait { width: var(--diameter); height: var(--diameter); }
   .team { margin-top: clamp(2rem, 5vw, 4rem); }
-  .team-names { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); column-gap: 5vw; padding: 0; margin: 0; list-style: none; }
-  .team-names li { display: flex; flex-direction: column; border-top: 1px solid #bbb7ae; padding: clamp(1.4rem,3vw,2.6rem) 0; }
-  .identity { display: flex; align-items: center; gap: clamp(1rem,2vw,2rem); }
-  .identity h4 { display: flex; flex-direction: column; margin: 0 0 .45rem; font-size: clamp(1.2rem,2vw,1.7rem); line-height: 1.35; gap: .12rem; }
-  :global(html[lang=en]) .identity h4 { flex-direction: column-reverse; }
-  :global(html[lang=ja]) h4 [lang=en], :global(html[lang=en]) h4 [lang=ja] { font-size: .9rem; font-weight: 400; color: #585650; }
-  .identity strong { font-size: .95rem; line-height: 1.4; }
-  #about .team-names p { font-size: 1rem; line-height: 1.85; margin: 1.15rem 0; max-width: 44em; }
-  #about .team-names .favorite { font-size: .9rem; margin: auto 0 0; line-height: 1.7; }
-  .favorite b { color: #585650; margin-right: .45em; white-space: nowrap; }
-  @media (max-width: 759px) { .team-names { grid-template-columns: 1fr; } }
+  .team-names {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+    padding: 1.5rem 0 0;
+    margin: 0;
+    list-style: none;
+    border-top: 1px solid #bbb7ae;
+  }
+  .team-names li { position: relative; border-bottom: 1px solid #bbb7ae; padding-bottom: 1rem; }
+  .team-names button { width: 100%; padding: 0; background: none; color: inherit; border: 0; cursor: pointer; display: flex; align-items: center; text-align: left; gap: 1rem; }
+  .team-names button::after { content: '+'; margin-left: auto; font-size: 1.4rem; font-weight: 400; }
+  .team-names button[aria-expanded=true]::after { content: '−'; }
   .portrait { flex: none; position: relative; overflow: hidden; border-radius: 50%; }
   .portrait img { position: absolute; top: 50%; left: 50%; width: 525%; max-width: none; height: auto; }
+  .team-names .names { display: flex; flex-direction: column; font-size: clamp(1rem, 2vw, 1.6rem); font-weight: 600; }
+  :global(html[lang=en]) .team-names .names { flex-direction: column-reverse; }
+  :global(html[lang=ja]) .team-names [lang=en],
+  :global(html[lang=en]) .team-names [lang=ja] { font-size: .875rem; color: #56534e; font-weight: 400; }
+  @media (max-width: 759px) {
+    .team-names { grid-template-columns: 1fr; gap: 1rem; }
+  }
+  .team-names { align-items: start; }
+  @media (min-width: 760px) {
+    .team-names button { min-height: max(10rem, calc(var(--diameter) + 1rem)); }
+  }
+  .profile { padding-top: .9rem; }
+  #about .profile p { margin: .6rem 0; font-size: 1rem; line-height: 1.8; }
+  #about .profile .favorite { font-size: .9rem; margin-bottom: 0; }
+  .favorite b { color: #585650; margin-right: .45em; white-space: nowrap; }
+  @media (prefers-reduced-motion: no-preference) {
+    .profile { animation: show-profile .18s ease-out; }
+    @keyframes show-profile { from { opacity: 0; transform: translateY(4px); } }
+  }
   @media (max-width: 450px) {
     #about .about-grid { grid-template-columns: minmax(0, 1fr); }
     #about .studio-mark { margin-inline: 0; }
