@@ -9,10 +9,10 @@ const socialLinks = [
   { title: 'Instagram', handle: '@sotakagi_studiozbac', url: 'https://www.instagram.com/sotakagi_studiozbac/' }
 ];
 const team = [
-  { ja: '髙木創宇', en: 'So Takagi' },
-  { ja: '河田弘千', en: 'Hirokazu Kawada' },
-  { ja: '水上雄太', en: 'Yuta Mizukami' },
-  { ja: '鎌田桜輔', en: 'Osuke Kamata' }
+  { ja: '鎌田桜輔', en: 'Osuke Kamata', x: 18, y: 65 },
+  { ja: '髙木創宇', en: 'So Takagi', x: 43, y: 65 },
+  { ja: '河田弘千', en: 'Hirokazu Kawada', x: 60, y: 42 },
+  { ja: '水上雄太', en: 'Yuta Mizukami', x: 80, y: 65 }
 ];
 ---
 <Site>
@@ -82,9 +82,22 @@ const team = [
           <p class="lead" data-en hidden>Studio Zbac is an independent filmmaking collective based in Hiroshima, Japan.</p>
           <p data-ja>自主映画を中心に、企画・脚本から撮影、編集、音楽制作まで手がけています。</p>
           <p data-en hidden>We make independent films, working across development, screenwriting, cinematography, editing and music.</p>
-          <h3 class="eyebrow members-title"><span data-ja>メンバー</span><span data-en hidden>Members</span></h3>
-          <ul class="members">{team.map(({ ja, en }) => <li><span data-ja lang="ja">{ja}</span><span data-en lang="en" hidden>{en}</span></li>)}</ul>
         </div>
+      </div>
+      <div class="team" aria-labelledby="team-title">
+        <h3 class="eyebrow" id="team-title"><span data-ja>メンバー</span><span data-en hidden>Members</span></h3>
+        <figure class="team-photo">
+          <img src={asset + "studio-zbac-team.webp"} alt="Studio Zbac" width="2048" height="1365" loading="lazy" />
+          <figcaption>
+            <ul class="team-names" role="list">
+              {team.map(({ ja, en, x, y }) => (
+                <li style={`--position-x: ${x}%; --position-y: ${y}%`}>
+                  <span data-ja lang="ja">{ja}</span><span data-en lang="en" hidden>{en}</span>
+                </li>
+              ))}
+            </ul>
+          </figcaption>
+        </figure>
       </div>
     </section>
     <Faq embedded />
@@ -148,6 +161,32 @@ const team = [
   }
 </script>
 <style>
+  #about .about-grid { grid-template-columns: auto minmax(0, 1fr); gap: clamp(1rem, 3vw, 2.5rem); }
+  #about .studio-mark { width: clamp(4rem, 10vw, 8rem); }
+  .team { max-width: 64rem; margin: clamp(2rem, 5vw, 4rem) auto 0; }
+  .team-photo { position: relative; margin: .85rem 0 0; }
+  .team-photo img { width: 100%; height: auto; }
+  .team-names { margin: 0; padding: 0; list-style: none; }
+  .team-names li {
+    position: absolute;
+    top: var(--position-y);
+    left: var(--position-x);
+    transform: translate(-50%, -50%);
+    width: max-content;
+    max-width: 23%;
+    padding: .3em .55em;
+    border-radius: .2rem;
+    background: #141412eb;
+    color: #fff;
+    text-align: center;
+    font-size: clamp(.75rem, 1.65vw, 1rem);
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  @media (max-width: 450px) {
+    #about .about-grid { grid-template-columns: minmax(0, 1fr); }
+    #about .studio-mark { margin-inline: 0; }
+  }
   .studio-intro { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #000; color: #fff; opacity: 1; transition: opacity .72s cubic-bezier(.55,.05,.8,.5); overflow: hidden; }
   .studio-intro::backdrop { background: transparent; }
   .studio-intro.zooming { opacity: 0; }
