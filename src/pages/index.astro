@@ -9,10 +9,14 @@ const socialLinks = [
   { title: 'Instagram', handle: '@studiozbac', url: 'https://www.instagram.com/studiozbac/' }
 ];
 const team = [
-  { ja: '鎌田桜輔', en: 'Osuke Kamata', x: 20.6, y: 24 },
-  { ja: '髙木創宇', en: 'So Takagi', x: 47.2, y: 42.5 },
-  { ja: '河田弘千', en: 'Hirokazu Kawada', x: 58.8, y: 20 },
-  { ja: '水上雄太', en: 'Yuta Mizukami', x: 73.5, y: 36.5 }
+  { ja: '髙木創宇', en: 'So Takagi', x: 47.2, y: 42.5,
+    memory: ['監督・脚本・撮影・編集・音楽', 'Direction, writing, camera, editing, music'], why: ['監督・脚本・撮影・編集・主題歌の作詞作曲', 'Direction, writing, camera, editing, songwriting'] },
+  { ja: '水上雄太', en: 'Yuta Mizukami', x: 73.5, y: 36.5,
+    memory: ['製作・主題歌と挿入歌の作詞・エキストラ出演', 'Production, lyrics, background acting'], why: ['製作・音響・野村役', 'Production, sound, Nomura'] },
+  { ja: '河田弘千', en: 'Hirokazu Kawada', x: 58.8, y: 20,
+    memory: ['助監督・音響', 'Assistant direction, sound'], why: ['製作', 'Production'] },
+  { ja: '鎌田桜輔', en: 'Osuke Kamata', x: 20.6, y: 24,
+    memory: ['脚本・演出・挿入歌「アンコールの予感」歌唱', 'Writing, direction, vocals'], why: ['主演（雄馬役）・主題歌の作詞作曲・製作', 'Lead role (Yuma), songwriting, production'] },
 ];
 ---
 <Site>
@@ -87,13 +91,19 @@ const team = [
       <div class="team" aria-labelledby="team-title">
         <h3 class="eyebrow" id="team-title"><span data-ja>メンバー</span><span data-en hidden>Members</span></h3>
         <ul class="team-names" role="list">
-          {team.map(({ ja, en, x, y }) => (
+          {team.map(({ ja, en, x, y, memory, why }, i) => (
             <li>
+              <button type="button" aria-expanded="false" aria-controls={`credits-${i}`}>
               <span class="portrait">
                 <img src={asset + "studio-zbac-team.webp"} alt="" loading="lazy"
                   style={`transform: translate(-${x}%, -${y}%)`} />
               </span>
-              <div><span lang="ja">{ja}</span><span lang="en">{en}</span></div>
+              <span class="names"><span lang="ja">{ja}</span><span lang="en">{en}</span></span>
+              </button>
+              <dl id={`credits-${i}`} hidden>
+                <dt>記憶商店</dt><dd><span data-ja>{memory[0]}</span><span data-en hidden>{memory[1]}</span></dd>
+                <dt>何故</dt><dd><span data-ja>{why[0]}</span><span data-en hidden>{why[1]}</span></dd>
+              </dl>
             </li>
           ))}
         </ul>
@@ -116,6 +126,26 @@ const team = [
   </main>
 </Site>
 <script>
+  const cards = document.querySelectorAll<HTMLElement>('.team-names li');
+  function reveal(card?: HTMLElement) {
+    cards.forEach(item => {
+      item.querySelector('button')!.setAttribute('aria-expanded', String(item === card));
+      item.querySelector('dl')!.hidden = item !== card;
+    });
+  }
+  cards.forEach(card => {
+    const button = card.querySelector('button')!;
+    card.onpointerenter = e => { if (e.pointerType === 'mouse') reveal(card); };
+    card.onpointerleave = e => { if (e.pointerType === 'mouse') reveal(); };
+    button.onclick = () => {
+      const details = card.querySelector('dl')!;
+      details.hidden = !details.hidden;
+      button.setAttribute('aria-expanded', String(!details.hidden));
+    };
+    button.onblur = () => { if (matchMedia('(hover: hover)').matches && !card.querySelector('dl')!.hidden) reveal(); };
+    button.onkeydown = e => { if (e.key === 'Escape') reveal(); };
+  });
+
   const intro = document.querySelector<HTMLDialogElement>('#studio-intro');
   const introVideo = intro?.querySelector('video');
   let alreadyPlayed = false;
@@ -173,14 +203,33 @@ const team = [
     list-style: none;
     border-top: 1px solid #bbb7ae;
   }
-  .team-names li { display: flex; align-items: center; gap: clamp(1rem, 3vw, 2.5rem); }
+  .team-names li { position: relative; border-bottom: 1px solid #bbb7ae; padding-bottom: 1rem; }
+  .team-names button { width: 100%; padding: 0; background: none; color: inherit; border: 0; cursor: pointer; display: flex; align-items: center; text-align: left; gap: 1rem; }
+  .team-names button::after { content: '+'; margin-left: auto; font-size: 1.4rem; font-weight: 400; }
+  .team-names button[aria-expanded=true]::after { content: '−'; }
+  .team-names dl { display: grid; grid-template-columns: auto 1fr; gap: .45rem .8rem; font-size: .875rem; line-height: 1.55; margin: 1rem 0 0; }
+  .team-names dt { font-weight: 700; }
+  .team-names dd { margin: 0; color: #46433e; }
+  @media (prefers-reduced-motion: no-preference) {
+    .team-names dl { animation: credits-in .2s ease-out; }
+    @keyframes credits-in { from { opacity: 0; transform: translateY(4px); } }
+  }
+  @media (min-width: 760px) {
+    .team-names button[aria-expanded=true] .names { align-self: flex-start; }
+    .team-names button[aria-expanded=true] .names span:last-child { display: none; }
+    :global(html[lang=en]) .team-names button[aria-expanded=true] .names span:last-child { display: block; }
+    :global(html[lang=en]) .team-names button[aria-expanded=true] .names span:first-child { display: none; }
+    .team-names dl { position: absolute; top: 2.5rem; left: calc(var(--diameter) + 1rem); right: 0; margin: 0; pointer-events: none; }
+    .team-names button[aria-expanded=true]::after { align-self: flex-start; }
+    .team-names li, .team-names button { min-height: max(10rem, calc(var(--diameter) + 1rem)); }
+  }
   .portrait { flex: none; position: relative; overflow: hidden; border-radius: 50%; }
   .portrait img { position: absolute; top: 50%; left: 50%; width: 525%; max-width: none; height: auto; }
-  .team-names li div { display: flex; flex-direction: column; font-size: clamp(1rem, 2vw, 1.6rem); font-weight: 600; }
-  :global(html[lang=en]) .team-names li div { flex-direction: column-reverse; }
+  .team-names .names { display: flex; flex-direction: column; font-size: clamp(1rem, 2vw, 1.6rem); font-weight: 600; }
+  :global(html[lang=en]) .team-names .names { flex-direction: column-reverse; }
   :global(html[lang=ja]) .team-names [lang=en],
   :global(html[lang=en]) .team-names [lang=ja] { font-size: .875rem; color: #56534e; font-weight: 400; }
-  @media (max-width: 600px) {
+  @media (max-width: 759px) {
     .team-names { grid-template-columns: 1fr; gap: 1rem; }
   }
   @media (max-width: 450px) {
