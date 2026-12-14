@@ -9,14 +9,22 @@ const socialLinks = [
   { title: 'Instagram', handle: '@studiozbac', url: 'https://www.instagram.com/studiozbac/' }
 ];
 const team = [
-  { ja: '髙木創宇', en: 'So Takagi', x: 47.2, y: 42.5,
-    memory: ['監督・脚本・撮影・編集・音楽', 'Direction, writing, camera, editing, music'], why: ['監督・脚本・撮影・編集・主題歌の作詞作曲', 'Direction, writing, camera, editing, songwriting'] },
-  { ja: '水上雄太', en: 'Yuta Mizukami', x: 73.5, y: 36.5,
-    memory: ['製作・主題歌と挿入歌の作詞・エキストラ出演', 'Production, lyrics, background acting'], why: ['製作・音響・野村役', 'Production, sound, Nomura'] },
-  { ja: '河田弘千', en: 'Hirokazu Kawada', x: 58.8, y: 20,
-    memory: ['助監督・音響', 'Assistant direction, sound'], why: ['製作', 'Production'] },
-  { ja: '鎌田桜輔', en: 'Osuke Kamata', x: 20.6, y: 24,
-    memory: ['脚本・演出・挿入歌「アンコールの予感」歌唱', 'Writing, direction, vocals'], why: ['主演（雄馬役）・主題歌の作詞作曲・製作', 'Lead role (Yuma), songwriting, production'] },
+  { ja: '髙木 創宇', en: 'So Takagi', x: 47.2, y: 42.5,
+    role: ['監督・脚本・編集', 'Director, screenwriter & editor'],
+    bio: ['岐阜県岐阜市出身。中学から広島叡智学園に在籍し、大崎上島を拠点に活動。『何故』『記憶商店』で監督を務め、音楽制作にも取り組んでいる。', 'Originally from Gifu City, So has attended Hiroshima Global Academy since junior high. Based on Osakikamijima, he directed 何故 and 記憶商店 and also makes music.'],
+    film: ['パラサイト 半地下の家族', 'Parasite'] },
+  { ja: '水上 雄太', en: 'Yuta Mizukami', x: 73.5, y: 36.5,
+    role: ['制作・代表', 'Production & studio representative'],
+    bio: ['神奈川県相模原市出身。広島叡智学園に在籍。Studio Zbacの代表として、制作スケジュールの管理や他団体との連携を担う。', 'Originally from Sagamihara, Kanagawa, Yuta attends Hiroshima Global Academy. He represents Studio Zbac, manages production schedules and coordinates with partner organizations.'],
+    film: ['ナイトメアー・ビフォア・クリスマス', 'The Nightmare Before Christmas'] },
+  { ja: '河田 弘千', en: 'Hirokazu Kawada', x: 58.8, y: 20,
+    role: ['経理', 'Accounting'],
+    bio: ['広島県大崎上島町出身。幼い頃から暮らす島で培った地元の知識を生かし、Studio Zbacの経理と運営を担う。', 'Born and raised on Osakikamijima in Hiroshima, Hirokazu handles accounting and draws on his local knowledge to help run Studio Zbac.'],
+    film: ['マトリックス', 'The Matrix'] },
+  { ja: '鎌田 桜輔', en: 'Osuke Kamata', x: 20.6, y: 24,
+    role: ['美術', 'Art department'],
+    bio: ['広島県広島市出身。Studio Zbacの第1作『何故』で主演を務めた。以後は美術を担当し、監督とは異なる視点から作品づくりに携わる。', 'Originally from Hiroshima City, Osuke starred in Studio Zbac’s first film, 何故. He now brings a different perspective to the director’s vision through his work in the art department.'],
+    film: ['花束みたいな恋をした', 'We Made a Beautiful Bouquet'] }
 ];
 ---
 <Site>
@@ -91,19 +99,21 @@ const team = [
       <div class="team" aria-labelledby="team-title">
         <h3 class="eyebrow" id="team-title"><span data-ja>メンバー</span><span data-en hidden>Members</span></h3>
         <ul class="team-names" role="list">
-          {team.map(({ ja, en, x, y, memory, why }, i) => (
+          {team.map(({ ja, en, x, y, role, bio, film }) => (
             <li>
-              <button type="button" aria-expanded="false" aria-controls={`credits-${i}`}>
-              <span class="portrait">
-                <img src={asset + "studio-zbac-team.webp"} alt="" loading="lazy"
-                  style={`transform: translate(-${x}%, -${y}%)`} />
-              </span>
-              <span class="names"><span lang="ja">{ja}</span><span lang="en">{en}</span></span>
-              </button>
-              <dl id={`credits-${i}`} hidden>
-                <dt>記憶商店</dt><dd><span data-ja>{memory[0]}</span><span data-en hidden>{memory[1]}</span></dd>
-                <dt>何故</dt><dd><span data-ja>{why[0]}</span><span data-en hidden>{why[1]}</span></dd>
-              </dl>
+              <div class="identity">
+                <span class="portrait">
+                  <img src={asset + "studio-zbac-team.webp"} alt="" loading="lazy"
+                    style={`transform: translate(-${x}%, -${y}%)`} />
+                </span>
+                <div>
+                  <h4><span lang="ja">{ja}</span><span lang="en">{en}</span></h4>
+                  <strong><span data-ja>{role[0]}</span><span data-en hidden>{role[1]}</span></strong>
+                </div>
+              </div>
+              <p data-ja>{bio[0]}</p><p data-en hidden>{bio[1]}</p>
+              <p class="favorite" data-ja><b>好きな映画</b>『{film[0]}』</p>
+              <p class="favorite" data-en hidden><b>Favorite film</b> <i>{film[1]}</i></p>
             </li>
           ))}
         </ul>
@@ -126,26 +136,6 @@ const team = [
   </main>
 </Site>
 <script>
-  const cards = document.querySelectorAll<HTMLElement>('.team-names li');
-  function reveal(card?: HTMLElement) {
-    cards.forEach(item => {
-      item.querySelector('button')!.setAttribute('aria-expanded', String(item === card));
-      item.querySelector('dl')!.hidden = item !== card;
-    });
-  }
-  cards.forEach(card => {
-    const button = card.querySelector('button')!;
-    card.onpointerenter = e => { if (e.pointerType === 'mouse') reveal(card); };
-    card.onpointerleave = e => { if (e.pointerType === 'mouse') reveal(); };
-    button.onclick = () => {
-      const details = card.querySelector('dl')!;
-      details.hidden = !details.hidden;
-      button.setAttribute('aria-expanded', String(!details.hidden));
-    };
-    button.onblur = () => { if (matchMedia('(hover: hover)').matches && !card.querySelector('dl')!.hidden) reveal(); };
-    button.onkeydown = e => { if (e.key === 'Escape') reveal(); };
-  });
-
   const intro = document.querySelector<HTMLDialogElement>('#studio-intro');
   const introVideo = intro?.querySelector('video');
   let alreadyPlayed = false;
@@ -194,44 +184,19 @@ const team = [
   #about { --diameter: clamp(4rem, 10vw, 8rem); }
   #about .studio-mark, .portrait { width: var(--diameter); height: var(--diameter); }
   .team { margin-top: clamp(2rem, 5vw, 4rem); }
-  .team-names {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.5rem;
-    padding: 1.5rem 0 0;
-    margin: 0;
-    list-style: none;
-    border-top: 1px solid #bbb7ae;
-  }
-  .team-names li { position: relative; border-bottom: 1px solid #bbb7ae; padding-bottom: 1rem; }
-  .team-names button { width: 100%; padding: 0; background: none; color: inherit; border: 0; cursor: pointer; display: flex; align-items: center; text-align: left; gap: 1rem; }
-  .team-names button::after { content: '+'; margin-left: auto; font-size: 1.4rem; font-weight: 400; }
-  .team-names button[aria-expanded=true]::after { content: '−'; }
-  .team-names dl { display: grid; grid-template-columns: auto 1fr; gap: .45rem .8rem; font-size: .875rem; line-height: 1.55; margin: 1rem 0 0; }
-  .team-names dt { font-weight: 700; }
-  .team-names dd { margin: 0; color: #46433e; }
-  @media (prefers-reduced-motion: no-preference) {
-    .team-names dl { animation: credits-in .2s ease-out; }
-    @keyframes credits-in { from { opacity: 0; transform: translateY(4px); } }
-  }
-  @media (min-width: 760px) {
-    .team-names button[aria-expanded=true] .names { align-self: flex-start; }
-    .team-names button[aria-expanded=true] .names span:last-child { display: none; }
-    :global(html[lang=en]) .team-names button[aria-expanded=true] .names span:last-child { display: block; }
-    :global(html[lang=en]) .team-names button[aria-expanded=true] .names span:first-child { display: none; }
-    .team-names dl { position: absolute; top: 2.5rem; left: calc(var(--diameter) + 1rem); right: 0; margin: 0; pointer-events: none; }
-    .team-names button[aria-expanded=true]::after { align-self: flex-start; }
-    .team-names li, .team-names button { min-height: max(10rem, calc(var(--diameter) + 1rem)); }
-  }
+  .team-names { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); column-gap: 5vw; padding: 0; margin: 0; list-style: none; }
+  .team-names li { display: flex; flex-direction: column; border-top: 1px solid #bbb7ae; padding: clamp(1.4rem,3vw,2.6rem) 0; }
+  .identity { display: flex; align-items: center; gap: clamp(1rem,2vw,2rem); }
+  .identity h4 { display: flex; flex-direction: column; margin: 0 0 .45rem; font-size: clamp(1.2rem,2vw,1.7rem); line-height: 1.35; gap: .12rem; }
+  :global(html[lang=en]) .identity h4 { flex-direction: column-reverse; }
+  :global(html[lang=ja]) h4 [lang=en], :global(html[lang=en]) h4 [lang=ja] { font-size: .9rem; font-weight: 400; color: #585650; }
+  .identity strong { font-size: .95rem; line-height: 1.4; }
+  #about .team-names p { font-size: 1rem; line-height: 1.85; margin: 1.15rem 0; max-width: 44em; }
+  #about .team-names .favorite { font-size: .9rem; margin: auto 0 0; line-height: 1.7; }
+  .favorite b { color: #585650; margin-right: .45em; white-space: nowrap; }
+  @media (max-width: 759px) { .team-names { grid-template-columns: 1fr; } }
   .portrait { flex: none; position: relative; overflow: hidden; border-radius: 50%; }
   .portrait img { position: absolute; top: 50%; left: 50%; width: 525%; max-width: none; height: auto; }
-  .team-names .names { display: flex; flex-direction: column; font-size: clamp(1rem, 2vw, 1.6rem); font-weight: 600; }
-  :global(html[lang=en]) .team-names .names { flex-direction: column-reverse; }
-  :global(html[lang=ja]) .team-names [lang=en],
-  :global(html[lang=en]) .team-names [lang=ja] { font-size: .875rem; color: #56534e; font-weight: 400; }
-  @media (max-width: 759px) {
-    .team-names { grid-template-columns: 1fr; gap: 1rem; }
-  }
   @media (max-width: 450px) {
     #about .about-grid { grid-template-columns: minmax(0, 1fr); }
     #about .studio-mark { margin-inline: 0; }
