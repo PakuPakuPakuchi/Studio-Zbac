@@ -20,7 +20,11 @@ const questions = [
       <figcaption>
         <span data-ja>Studio Zbac公式キャラクター「サキ」</span>
         <span data-en hidden>Saki, the official Studio Zbac character</span>
-        <small class="illustration-credit">©AOYAGI</small>
+        <small class="illustration-credit">
+          <span data-ja>イラスト</span><span data-en hidden>Illustration by</span>
+          <a href="https://x.com/aoiyanagi_" target="_blank" rel="noopener noreferrer">AOYAGI（X）</a>
+          <span>©AOYAGI</span>
+        </small>
       </figcaption>
     </figure>
     <div class="faq-list">
@@ -55,6 +59,8 @@ const questions = [
   .faq-portrait { display: grid; place-items: center; position: relative; isolation: isolate; }
   .faq-guide figcaption { margin-top: .55rem; text-align: center; font-size: .9rem; font-weight: 700; line-height: 1.55; }
   .illustration-credit { display: block; margin-top: .25rem; color: #55524e; font-size: .75rem; font-weight: 400; }
+  .illustration-credit a { text-decoration: underline; text-underline-offset: .15em; }
+  .illustration-credit a + span { margin-inline-start: .45rem; }
   .faq-grid:has(details[open]) .faq-portrait::before { content: "!"; }
   .faq-portrait::before { content: "?"; z-index: -1; position: absolute; color: #ddd7eb; font-family: Georgia, serif; font-weight: bold; font-size: clamp(13rem, 32vw, 30rem); line-height: .8; transform: rotate(-11deg) translate(-13%, -8%); }
   .faq-portrait::after { content: ""; z-index: -2; position: absolute; width: 78%; aspect-ratio: 1; border: 1px solid #c7bed8; border-radius: 50%; }
